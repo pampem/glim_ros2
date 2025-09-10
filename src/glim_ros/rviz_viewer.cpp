@@ -73,10 +73,11 @@ std::vector<GenericTopicSubscription::Ptr> RvizViewer::create_subscriptions(rclc
     RMW_QOS_POLICY_LIVELINESS_SYSTEM_DEFAULT,
     RMW_QOS_LIVELINESS_LEASE_DURATION_DEFAULT,
     false};
+  auto qos = rclcpp::QoS(rclcpp::KeepLast(10)).best_effort();
   rclcpp::QoS map_qos(rclcpp::QoSInitialization(map_qos_profile.history, map_qos_profile.depth), map_qos_profile);
   map_pub = node.create_publisher<sensor_msgs::msg::PointCloud2>("~/map", map_qos);
-  odom_pub = node.create_publisher<nav_msgs::msg::Odometry>("~/odom", 10);
-  pose_pub = node.create_publisher<geometry_msgs::msg::PoseStamped>("~/pose", 10);
+  odom_pub = node.create_publisher<nav_msgs::msg::Odometry>("~/odom", qos);
+  pose_pub = node.create_publisher<geometry_msgs::msg::PoseStamped>("~/pose", qos);
 
   return {};
 }
